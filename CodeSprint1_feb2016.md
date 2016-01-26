@@ -31,6 +31,12 @@ Who's coming, what you intend to work on :
   - scheduling
   - data exchange protocols
 
+* Vincent Mora (Oslandia)
+  - General architecture
+  - Porting V1 features to V2
+  - Ranting about random things ;-)
+  - ...
+
 * Add yourself
 
 ## FAQ
