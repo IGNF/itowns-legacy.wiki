@@ -25,6 +25,12 @@ Who's coming, what you intend to work on :
   - communication material
   - Contributor guidelines
 
+* Jérémy Gaillard (Oslandia)
+  - data structures
+  - 3D
+  - scheduling
+  - data exchange protocols
+
 * Add yourself
 
 ## FAQ
