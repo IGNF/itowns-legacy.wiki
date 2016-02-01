@@ -4,7 +4,7 @@
 * Where : IGN @ Saint-Mandé
 * Where precisely : IGN Fab, Building B, 5th floor
 
-The codesprint starts at 9:30 on the 3d, until we are exhausted. Expect an end of event ~17:30 on the 4th.
+The codesprint starts at 9:30 on the 3rd, until we are exhausted. Expect an end of event ~17:30 on the 4th.
 
 ## What you need to bring
  
