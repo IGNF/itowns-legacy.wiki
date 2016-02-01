@@ -55,6 +55,9 @@ Who's coming, what you intend to work on :
   - Porting V1 features to V2
   - Interaction
 
+* Thomas Broyer (AtolCD)
+  - development environment/framework for V2
+  - NPM distribution
 * Mathieu Brédif
 * Quoc Dinh Nguyen
 * Gerald Choqueux
