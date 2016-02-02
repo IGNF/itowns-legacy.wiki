@@ -68,6 +68,11 @@ Who's coming, what you intend to work on :
   - General architecture
   - Strengthen V2 basic functions (API)
 
+* Sylvain Beorchia
+  - Design
+  - Démo
+  - ...
+
 * Mathieu Brédif
 * Quoc Dinh Nguyen
 * Gerald Choqueux
