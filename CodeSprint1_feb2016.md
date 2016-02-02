@@ -70,7 +70,7 @@ Who's coming, what you intend to work on :
 
 * Sylvain Beorchia
   - Design
-  - Démo
+  - Demos
   - ...
 
 * Mathieu Brédif
