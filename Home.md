@@ -1,9 +1,3 @@
-Welcome to the iTowns wiki!
+This wiki moved here : 
 
-This is the main place for collaborative knowledge base.
-
-You will find information here about : 
-
-* [[First iTowns Code Sprint February 2016|CodeSprint1_feb2016]]
-
-
+https://github.com/iTowns/itowns-project/wiki
