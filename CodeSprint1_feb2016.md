@@ -64,12 +64,15 @@ Who's coming, what you intend to work on :
   - development environment/framework for V2
   - NPM distribution
 
+* Elias Couppé
+  - General architecture
+  - Strengthen V2 basic functions (API)
+
 * Mathieu Brédif
 * Quoc Dinh Nguyen
 * Gerald Choqueux
 * Victor Coindet
 * Gregoire Maillet
-* Ellias Couppé
 * Didier Richard
 * Gilles Cébélieu
 * Vincent de Oliveira
