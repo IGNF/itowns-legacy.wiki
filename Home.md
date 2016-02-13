@@ -8,10 +8,11 @@ To consult the general wiki page of the itowns project, go to https://github.com
 Images should be accessible over http using a url pattern (see below)
 Their format should be compatible with the THREE.js WebGL library, such as JPEG or PNG.
 
-The image locations are provided by an url template, like "images/140616/Paris-140616_0740-{cam}-00001_{pano}.jpg", where `cam` and `pano` are placeholders for the camera and panoramic names, respectively.
+The image locations are provided by an url template, like `images/140616/Paris-140616_0740-{cam}-00001_{pano}.jpg`, where `cam` and `pano` are placeholders for the camera and panoramic names, respectively.
 
 Images are, for now, considered to be composed of a set of panoramics where each panoramic is itself a set of unassembled images from a rigid multi-camera panoramic head. We also assume that the panoramic camera head is rigid such that the relative positions and rotations of image sensors are constant across panoramics. Thus image metadata is provided by two JSON files : panoramic poses and camera calibrations
 
+TODO: Explicit the frame conventions and provide an illustration.
 
 ## Panoramic poses
 
@@ -33,7 +34,7 @@ The panoramic head moving frame is defined by a JSON file providing an array of 
 
 - `pano` is the string id of this panoramic.
 - `easting`, `northing`, `altitude` is the origin of the moving panoramic frame defined in some static world coordinate system. The example above uses Lambert93 coordinates.
-- `heading`, `roll` and `xml` provide the orientation of the moving frame using three Euler angles (in degrees).
+- `heading`, `roll` and `pitch` provide the orientation of the moving frame using three Euler angles (in degrees).
 - `date` denotes the simultaneous time of acquisition of all the images of this panoramic as an RFC2822 or ISO 8601 date string. 
 
 ## Camera calibrations
