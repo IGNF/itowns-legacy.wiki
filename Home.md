@@ -4,6 +4,8 @@ To consult the general wiki page of the itowns project, go to https://github.com
 
 # Data preparation
 
+This specification is written against pull request #20.
+
 ## Images
 Images should be accessible over http using a url pattern (see below)
 Their format should be compatible with the THREE.js WebGL library, such as JPEG or PNG.
@@ -44,6 +46,7 @@ Image calibration should be provided using a json file containing an array of ob
     [
      {
       "cam": "300",
+      'mask': 'images/mask300.jpg',
       "rotation": [
         0.000735648, -0.00148884, -0.999999,
         0.999998   ,  0.00205265,  0.000732591,
@@ -66,6 +69,7 @@ Image calibration should be provided using a json file containing an array of ob
     ]
 
 - `cam` provides a camera name to the calibration (which may be used to generate image urls)
+- `mask` is an optional attribute which is an URL relative to this JSON file of à gray-level image. The `mask` is not necessarily of the same size as the image as it will be stretched automatically. White pixels are 100% masked and black pixels are fully kept. As such, not providing a `mask` image is equivalent to providing a 1x1 black image.
 - `rotation` is an array of 9 floats, describing a 3x3 rotation matrix from panoramic coordinates (to be defined) to camera coordinates (X along lines, Y along columns, Z along the optical axis)
 - `position` denotes the image center position with respect to the panoramic coordinate frame
 - `projection` provides a 3x3 projection matrix from the 3D camera frame to the projective 2D image frame (in pixels). The common case is to provide the following matrix, where `focal` denotes the focal length along rows and columns in pixels and `ppa` denotes the principal point of autocollimation in pixels :
@@ -73,11 +77,11 @@ Image calibration should be provided using a json file containing an array of ob
         focal.x , 0       , ppa.x,
         0       , focal.y , ppa.y,
         0       , 0       , 1
-- `size` is the sensor size (in pixels).
-- `pps` is the distortion center (in pixels).
+- `distortion` is optional. `size` is the sensor size (in pixels) and `pps` is the distortion center (in pixels).
 - `poly357` provide the r3, r5 and r7 coefficients of a distortion polynom. (`[0,0,0]` means no distortion)
 - `orientation` adds a further rotation of 0,90,180 or 270 degrees around the optical axis. It is redundant with  `rotation` and is likely to be deprecated in future releases. `orientation:3` denotes no rotation.
 
+For performance, you should resample some or all your images to remove any `distortion` and encode the `mask` in its alpha channel.
 
 ## Terrain (DTM)
 TODO
