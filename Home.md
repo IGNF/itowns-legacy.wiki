@@ -108,7 +108,7 @@ The general idea to get the corresponding PointCloud for the Panoramic image, is
 
 - `{date}` follows the formatting `YYMMDD`
 - `{LOD}` is either `LR` (10% of the data) or `HR` (the remaining 90%)
-- `{floor(seconds*10)}` indicates the amount of number of seconds since the start of the day (indicated by the `{date}`, using a 100ms resolution, effectively grouping points by chunks of 0.1 seconds.
+- `{floor(seconds*10)}` indicates the amount of seconds since the start of the day (indicated by the `{date}`), using a 100ms resolution, effectively grouping points by chunks of 0.1 seconds.
 
 In the sample data, the 2 lidar files `LR` and `HR` for the same period of 100ms are used for a simple LOD approach.
 
