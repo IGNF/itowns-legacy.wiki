@@ -4,8 +4,6 @@ To consult the general wiki page of the itowns project, go to https://github.com
 
 # Data preparation
 
-This specification is written against pull request #20.
-
 ## Images
 Images should be accessible over http using a url pattern (see below)
 Their format should be compatible with the THREE.js WebGL library, such as JPEG or PNG.
