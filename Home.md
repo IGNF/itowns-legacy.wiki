@@ -82,33 +82,41 @@ Image calibration should be provided using a json file containing an array of ob
 For performance, you should resample some or all your images to remove any `distortion` and encode the `mask` in its alpha channel.
 
 ## Terrain (DTM)
-The terrain DTM should be provided as a JSON file containing an array of 3D position of the sensor.
+The terrain DTM should be provided as a JSON file containing an array of 3D sensor positions.
 Here is an example from the sample Data, in Lambert 93:
-    [{"e":651432.81,"n":6861436.46,"h":39.7},
-          {"e":651430.81,"n":6861420.57,"h":39.86},
-           ...
-          {"e":651428.89,"n":6861405.6,"h":40.01}
+
+    [
+      {"e":651432.81,"n":6861436.46,"h":39.7},
+      {"e":651430.81,"n":6861420.57,"h":39.86},
+      ...
     ]     
 
-Then those positions will be processed to create an elevation grid using sensor constant altitude.
-
-
-## PointCloud
-Pointclouds should be served as binary files. By default it should be organized as:
-X,Y,Z,I, X,Y,Z,I,..., X,Y,Z,I. All in Float32.
-You can of course add a pivot in LaserCloud.js
-
-To get the corresponding PointCloud for the Panoramic image, the acquisition time of both is needed. For this reason, by default, the application will look at the acquisition time of the panoramic in order to load the corresponding Pointclouds using the time in ms as filename. Ex from the sample data pointcloud, file 450608.bin contains 100ms of a lidar acquisition starting at 450608 * 100  ms the day D (directory of the data). In the sample data, we use 2 lidar files for the same period (100ms), one is 10% of the data, the other is 90% for faster loading (Cheap LOD).
-
-More clearly what happens by default is:
-- Get the time of the Pointcloud acquisition wanted (Time of the current panoramic ex: 12h31 on the 14th of june 2014)
-- Load a few seconds of PointClouds around this time (140616/LR/450608.bin, 140616/LR/450609.bin,..., 140616/HR/450608.bin, 140616/HR/450609.bin,...)
-
-
-
+To get ground points from these sensor positions, we currently apply a constant hardcoded vertical offset of 2.1m. We plan 
+These ground positions are then automatically processed to create an elevation grid that is used to guide the immersive navigation and provide the ground geometry during the immersive texture reprojections.
 
 ## Buildings
-TODO
+Contrary to textured buildings as seen in fly mode, these buildings are never looked at directly and are only used as geometry proxies (similar to the ground mesh) to reproject panoramic images in the immersive mode. The format is in JSON and thus more or less self-describing. Beware that it is not yet a standard GeoJSON (wait for itowns2!).
+
+## PointCloud
+Pointclouds should be served as binary files. By default it should be organized as a series of N binary-encoded Float32 without any header, where X,Y,Z is the 3D position and I is the lidar intensity or reflectance :
+
+     X1,Y1,Z1,I1, X2,Y2,Z2,I2,..., XN,YN,ZN,IN.
+
+To prevent precision issues due to float-encoding of large values, we use actually use offseted coordinates, with an `laser.offset` provided through the main API call (see sample html files)
+
+The general idea to get the corresponding PointCloud for the Panoramic image, is to consider their acquisition times. Panoramic timestamps are provided by their JSON metadata file. The process is to look at the acquisition time of the current panoramic in order to generate the urls of the corresponding Pointclouds with the following pattern : `pointclouds/{date}/{LOD}/{floor(seconds*10)}.bin`, such as `pointclouds/140616/HR/450608.bin`:
+
+- `{date}` follows the formatting `YYMMDD`
+- `{LOD}` is either `LR` (10% of the data) or `HR` (the remaining 90%)
+- `{floor(seconds*10)}` indicates the amount of number of seconds since the start of the day (indicated by the `{date}`, using a 100ms resolution, effectively grouping points by chunks of 0.1 seconds.
+
+In the sample data, the 2 lidar files `LR` and `HR` for the same period of 100ms are used for a simple LOD approach.
+
+More practically what happens is :
+- Look up the timestamp of the current panoramic ex: 12h31 on the 14th of june 2014
+- Derive the date and the number of seconds since the start of the day
+- Load a few seconds of PointClouds around this time, beginning by Low Resolution chunks : 140616/LR/450608.bin, 140616/LR/450609.bin, etc and then 140616/HR/450608.bin, 140616/HR/450609.bin...
+
 
 ## Textured buildings
-TODO
+This technological preview uses a custom textured mesh format called B3D. 3DS tiles should also work. This will be heavily reworked in version 2.
