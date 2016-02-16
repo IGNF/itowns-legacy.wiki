@@ -84,10 +84,28 @@ Image calibration should be provided using a json file containing an array of ob
 For performance, you should resample some or all your images to remove any `distortion` and encode the `mask` in its alpha channel.
 
 ## Terrain (DTM)
-TODO
+The terrain DTM should be provided as a JSON file containing an array of 3D position of the sensor.
+Here is an example from the sample Data, in Lambert 93:
+[{"e":651432.81,"n":6861436.46,"h":39.7},
+{"e":651430.81,"n":6861420.57,"h":39.86},
+...
+{"e":651428.89,"n":6861405.6,"h":40.01}]
+Then those positions will be processed to create an elevation grid using sensor constant altitude.
 
-## Lidar
-TODO
+
+## PointCloud
+Pointclouds should be served as binary files. By default it should be organized as:
+X,Y,Z,I, X,Y,Z,I,..., X,Y,Z,I. All in Float32.
+You can of course add a pivot in LaserCloud.js
+
+To get the corresponding PointCloud for the Panoramic image, the acquisition time of both is needed. For this reason, by default, the application will look at the acquisition time of the panoramic in order to load the corresponding Pointclouds using the time in ms as filename. Ex from the sample data pointcloud, file 450608.bin contains 100ms of a lidar acquisition starting at 450608 * 100  ms the day D (directory of the data). In the sample data, we use 2 lidar files for the same period (100ms), one is 10% of the data, the other is 90% for faster loading (Cheap LOD).
+
+More clearly what happens by default is:
+- Get the time of the Pointcloud acquisition wanted (Time of the current panoramic ex: 12h31 on the 14th of june 2014)
+- Load a few seconds of PointClouds around this time (140616/LR/450608.bin, 140616/LR/450609.bin,..., 140616/HR/450608.bin, 140616/HR/450609.bin,...)
+
+
+
 
 ## Buildings
 TODO
