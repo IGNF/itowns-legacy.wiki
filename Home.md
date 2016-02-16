@@ -86,10 +86,11 @@ For performance, you should resample some or all your images to remove any `dist
 ## Terrain (DTM)
 The terrain DTM should be provided as a JSON file containing an array of 3D position of the sensor.
 Here is an example from the sample Data, in Lambert 93:
-[{"e":651432.81,"n":6861436.46,"h":39.7},
-{"e":651430.81,"n":6861420.57,"h":39.86},
-...
-{"e":651428.89,"n":6861405.6,"h":40.01}]
+    [{"e":651432.81,"n":6861436.46,"h":39.7},
+          {"e":651430.81,"n":6861420.57,"h":39.86},
+           ...
+          {"e":651428.89,"n":6861405.6,"h":40.01}
+    ]
 Then those positions will be processed to create an elevation grid using sensor constant altitude.
 
 
