@@ -183,6 +183,8 @@ To conclude, the intended use of the itowns API is along the following :
 
 The basic idea is to poll the `allInitialized` variable to wait for the `API` initialization and then construct an `API` object with a combination of `images`, `pointCloud` and 3D `buildings` layers. The current implementation is limited to zero or one layer of each type. As its name suggests, `position` provides the starting viewing position.
 
+API.js provides a limited number of methods to get and set parameters such as visibility and position and to register callbacks on specific events.
+
 ## Contributing
 The code base includes readers for other lidar file formats and other 3D model formats that are not available through the main API. As the development efforts are concentrating on the <github.com/itowns/itowns2> refactoring, their exposure through the API has been deprioritized. We will however consider any pull request on this topic.
 
