@@ -2,56 +2,6 @@
 
 To consult the general wiki page of the itowns project, go to https://github.com/iTowns/itowns-project/wiki
 
-# API
-
-    var itowns;
-    function initialize() {
-      if (typeof allInitialized != 'undefined' && allInitialized) {   // Check that everything is loaded
-         itowns = new API({
-            images : {
-          // HTTP access to itowns sample datasets
-              url : "//itowns.github.io/{lod}/images/{YYMMDD}/Paris-{YYMMDD}_0740-{cam.id}-00001_{pano.id:07}.jpg",
-              lods : ['itowns-sample-data-small', 'itowns-sample-data'],
-          /*
-          // IIP server access    
-              website   : "your.website.com",
-              path    : "your/path",
-              url : "http://{website}/cgi-bin/iipsrv.fcgi?FIF=/{path}/{YYMMDD}/Paris-{YYMMDD}_0740-{cam.id}-00001_{pano.id:07}.jp2&WID={lod.w}&QLT={lod.q}&CVT=JPEG",
-              lods : [{w:32,q:50},{w:256,q:80},{w:2048,q:80}],
-          */    
-              cam       : "//itowns.github.io/itowns-sample-data/cameraCalibration.json",
-              pano      : "//itowns.github.io/itowns-sample-data/panoramicsMetaData.json",
-              buildings : "//itowns.github.io/itowns-sample-data/buildingFootprint.json",
-              DTM       : "//itowns.github.io/itowns-sample-data/dtm.json",
-              YYMMDD : function() {
-                var d = new Date(this.pano.date);
-                return (""+d.getUTCFullYear()).slice(-2) + ("0"+(d.getUTCMonth()+1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2);
-              },
-              UTCOffset : 15,
-              seconds : function() {
-                var d = new Date(this.pano.date);
-                return (d.getUTCHours()*60 + d.getUTCMinutes())*60+d.getUTCSeconds()-this.UTCOffset;
-              },
-              visible: true
-            },
-            pointCloud : { 
-              offset : {x:650000,y:0,z:6860000},
-              delta : 30,
-              url : '//itowns.github.io/itowns-sample-data/pointclouds/{images.YYMMDD}/{lod}/{id}.bin',
-              bitsPerAttribute : 32,
-              lods : ['LR','HR'],
-              id : function() { return parseInt(10*this.images.seconds()); }
-            },
-            buildings : { url: "//itowns.github.io/itowns-sample-data/Buildings3D/"},
-            position  : { x:651182.91,y:39.6,z:6861343.03 }
-         });
-      }
-      else {
-          setTimeout(initialize, 150);
-      }
-     }
-    initialize();
-
 
 # Data preparation
 
@@ -63,11 +13,36 @@ The image locations are provided by an url template, like `images/140616/Paris-1
 
 Images are, for now, considered to be composed of a set of panoramics where each panoramic is itself a set of unassembled images from a rigid multi-camera panoramic head. We also assume that the panoramic camera head is rigid such that the relative positions and rotations of image sensors are constant across panoramics. Thus image metadata is provided by two JSON files : panoramic poses and camera calibrations.
 
-Each panoramic or camera JSON object will be used as a string format template substitution context using the `string_format` js library, <https://github.com/monolithed/string_format>. It provides very powerful customisation possibilities, as can be seen in <https://github.com/iTowns/itowns.github.io/blob/master/v1demo.html> .
+    var images = {
+      url       : "../{lod}/images/{YYMMDD}/Paris-{YYMMDD}_0740-{cam.id}-00001_{pano.id:07}.jpg",
+      lods      : ['itowns-sample-data-small', 'itowns-sample-data'],
+      cam       : "cameraCalibration.json",
+      pano      : "panoramicsMetaData.json",
+      buildings : "buildingFootprint.json",
+      DTM       : "dtm.json",
+      visible: true
+    }
+
+Note that you can readily access IIP image servers (<https://github.com/ruven/iipsrv>) using a configuration like the following, which specifies 3 levels of details with increasing image sizes `w` and qualities `q` :
+
+    url : "http://your.website.com/cgi-bin/iipsrv.fcgi?FIF=/your/path/prefix-{cam.id}-00001_{pano.id}.jp2&WID={lod.w}&QLT={lod.q}&CVT=JPEG",
+    lods : [{w:32,q:50},{w:256,q:80},{w:2048,q:80}]
+
+Each panoramic or camera JSON object will be used as a string format template substitution context using the `string_format` js library, <https://github.com/monolithed/string_format>. It provides very powerful customisation possibilities, as can be seen in <https://github.com/iTowns/itowns.github.io/blob/master/v1demo.html>. For instance, you can provide the following keys to provide custom template patterns :
+
+    UTCOffset : 15,
+    YYMMDD : function() {
+      var d = new Date(this.pano.date);
+      return (""+d.getUTCFullYear()).slice(-2) + ("0"+(d.getUTCMonth()+1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2);
+    },
+    seconds : function() {
+      var d = new Date(this.pano.date);
+      return (d.getUTCHours()*60 + d.getUTCMinutes())*60+d.getUTCSeconds()-this.UTCOffset;
+    }
 
 TODO: Explicit the frame conventions and provide an illustration.
 
-## Panoramic poses
+## Panoramic poses `pano`
 
 The panoramic head moving frame is defined by a JSON file providing an array of panoramic objects:
 
@@ -91,7 +66,7 @@ The panoramic head moving frame is defined by a JSON file providing an array of 
 - `heading`, `roll` and `pitch` provide the orientation of the moving frame using three Euler angles (in degrees).
 - `date` denotes the simultaneous time of acquisition of all the images of this panoramic as an RFC2822 or ISO 8601 date string. 
 
-## Camera calibrations
+## Camera calibrations `cam`
 
 Image calibration should be provided using a json file containing an array of object of the following form, which describe all the cameras of the panoramic head :
 
@@ -136,7 +111,7 @@ Image calibration should be provided using a json file containing an array of ob
 
 For performance, you should resample some or all your images to remove any `distortion` and encode the `mask` in its alpha channel.
 
-## Terrain (DTM)
+## Terrain `DTM`
 The terrain DTM should be provided as a JSON file containing an array of 3D sensor positions.
 Here is an example from the sample Data, in Lambert 93:
 
@@ -149,10 +124,10 @@ Here is an example from the sample Data, in Lambert 93:
 To get ground points from these sensor positions, we currently apply a constant hardcoded vertical offset of 2.1m. We plan 
 These ground positions are then automatically processed to create an elevation grid that is used to guide the immersive navigation and provide the ground geometry during the immersive texture reprojections.
 
-## Buildings
+## 2D Buildings
 Contrary to textured buildings as seen in fly mode, these buildings are never looked at directly and are only used as geometry proxies (similar to the ground mesh) to reproject panoramic images in the immersive mode. The format is in JSON and thus more or less self-describing. Beware that it is not yet a standard GeoJSON (wait for itowns2!).
 
-## PointCloud
+## LIDAR Point Cloud
 Pointclouds should be served as binary files. By default it should be organized as a series of N binary-encoded Float32 (hence `bitsPerAttribute`=32) without any header, where X,Y,Z is the 3D position and I is the lidar intensity or reflectance :
 
      X1,Y1,Z1,I1, X2,Y2,Z2,I2,..., XN,YN,ZN,IN.
@@ -186,6 +161,27 @@ More practically what happens is :
 
 ## Textured buildings
 This technological preview uses a custom textured mesh format called B3D. 3DS tiles should also work. This will be heavily reworked in version 2.
+
+# API
+
+To conclude, the intended use of the itowns API is along the following :
+
+    var itowns;
+    function initialize() {
+      if (typeof allInitialized != 'undefined' && allInitialized) {   // Check that everything is loaded
+         itowns = new API({
+            images     : images,
+            pointCloud : pointCloud,
+            buildings  : { url: "Buildings3D/"},
+            position   : { x:651182.91,y:39.6,z:6861343.03 }
+         });
+      } else {
+          setTimeout(initialize, 150);
+      }
+    }
+    initialize();
+
+The basic idea is to poll the `allInitialized` variable to wait for the `API` initialization and then construct an `API` object with a combination of `images`, `pointCloud` and 3D `buildings` layers. The current implementation is limited to zero or one layer of each type. As its name suggests, `position` provides the starting viewing position.
 
 ## Contributing
 The code base includes readers for other lidar file formats and other 3D model formats that are not available through the main API. As the development efforts are concentrating on the <github.com/itowns/itowns2> refactoring, their exposure through the API has been deprioritized. We will however consider any pull request on this topic.
